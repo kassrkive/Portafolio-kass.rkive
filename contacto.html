@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kassandra Hazboun | Contacto</title>
+<link href="img/logo-kassandra.png" rel="icon" type="image/png">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/bootstrap-custom.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<meta name="Description" content="Página de Contacto de Kassandra Hazboun">
+<meta name="Keywords" content="kassandra hazboun, diseño grafico, portafolio">
+<meta name="author" content="Kassandra Hazboun">
+</head>
+
+<body>
+<header class="sticky-top">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark"> <a class="navbar-brand" href="index.html"> <img src="img/kass.rkive-logo.png" alt="kass.rkive" class="sombra" width="200"> </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"> <a class="nav-link" href="index.html">Inicio</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="sobre-mi.html">Sobre Mí</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="proyectos.html">Proyectos</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="contacto.html">Contacto</a> </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="contacto">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <article class="col-lg-6 col-sm-12 px-5">
+          <h2 class="titulo mb-4">Contacto</h2>
+          <p class="pb-4 texto-sub">Siempre estoy interesada en conocer personas, proyectos e ideas nuevas. Si deseas ponerte en contacto conmigo, puedes escribirme a través de este formulario:</p>
+          <form id="formContacto" action="https://formspree.io/f/xkjreqvk" method="POST" class="p-4 rounded shadow-sm bg-white">
+            <div class="row g-3">
+              <div class="col-lg-6 col-sm-12">
+                <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
+              </div>
+              <div class="col-lg-6 col-sm-12">
+                <input type="email" name="correo" class="form-control" placeholder="Correo electrónico" required>
+              </div>
+            </div>
+            <textarea name="mensaje" class="form-control mt-3" placeholder="Escribe tu mensaje aquí..." rows="6" required></textarea>
+            <button type="submit" class="btn btn-primary mt-3 w-100 py-2">Enviar Mensaje</button>
+          </form>
+        </article>
+        <article class="col-lg-6 col-sm-12 p-0">
+          <img src="img/aqui-contacto.webp" class="img-fluid" alt="Tu proyecto empieza aqui">
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="text-white text-center">
+  <div class="container d-flex flex-column align-items-center gap-2">
+    <img src="img/kass.rkive-logo.png" alt="kass.rkive" class="footer-logo">
+
+    <div class="footer-social d-inline-flex align-items-center justify-content-center gap-3 mb-3">
+      <a href="https://www.instagram.com/kass.rkive/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://dribbble.com/kassandra-hazboun/" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="text-white">
+        <i class="fa-brands fa-dribbble"></i>
+      </a>
+    </div>
+
+    <p class="small mb-0">Copyright © Kassandra 2026</p>
+  </div>
+</footer>
+<script src="js/jquery.min.js"></script> 
+<script src="js/bootstrap.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script> 
+<script>
+  Fancybox.bind('[data-fancybox]', {
+    Toolbar: {
+      display: {
+        left: ["infobar"],
+        right: ["slideshow", "thumbs", "close"],
+      },
+    },
+  });
+</script>
+</body>
+</html>
