@@ -1,0 +1,904 @@
+
+:root {
+  --color-primary: #44031e;
+  --color-secondary: #7a043f;
+  --color-light: #f9efe4;
+  --color-blue: #98c6e2;
+  --color-dark: #0a1721;
+  --color-line: #d8c6c5;
+
+  --font-body: "Montserrat Alternates", Arial, sans-serif;
+  --font-title: "Special Elite", "Courier New", monospace;
+  --espacio-seccion: clamp(3rem, 6vw, 5rem);
+  --altura-cabecera: 5.5rem;
+  --altura-filtros: 4.75rem;
+  --radio: .3rem;
+
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--color-dark);
+  --bs-body-bg: var(--color-light);
+  --bs-body-line-height: 1.7;
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 68, 3, 30;
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-secondary);
+
+  --mongo-nero: #140a00;
+  --mongo-linen: #fcf5e3;
+  --mongo-gold: #ffc926;
+  --mongo-orange: #fe4600;
+  --mongo-beijing: #bc1713;
+  --valery-maroon: #6b2f3b;
+  --valery-fruit: #d75d81;
+  --valery-shortbread: #eddcc5;
+}
+
+/* Base, tipografía y accesibilidad
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-padding-top: var(--altura-cabecera);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary);
+}
+
+h1, h2, .titulo, .subtitulo, .titulo-proyecto {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.titulo {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+}
+
+.subtitulo {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+
+.texto-sub {
+  color: var(--color-dark);
+  font-weight: 500;
+}
+
+.section {
+  padding-block: var(--espacio-seccion);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+.salto-contenido {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 1100;
+  padding: .5rem 1rem;
+  color: var(--color-light);
+  background: var(--color-primary);
+  transform: translateY(-200%);
+}
+
+.salto-contenido:focus {
+  transform: none;
+  color: var(--color-light);
+}
+
+.enlace-texto {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace-texto:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-light);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-light);
+  --bs-btn-hover-bg: var(--color-secondary);
+  --bs-btn-hover-border-color: var(--color-secondary);
+  --bs-btn-active-color: var(--color-light);
+  --bs-btn-active-bg: var(--color-secondary);
+  --bs-btn-active-border-color: var(--color-secondary);
+  --bs-btn-focus-shadow-rgb: 122, 4, 63;
+  --bs-btn-border-radius: var(--radio);
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: .7rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: .95rem;
+  transition: none;
+}
+
+/* Encabezado y pie compartidos. Menú visible, sin colapso ni scripts.
+   -------------------------------------------------------------------------- */
+
+.sitio-cabecera, .sitio-pie {
+  background: var(--color-primary);
+  color: var(--color-light);
+}
+
+.sitio-cabecera .navbar {
+  padding-block: .45rem;
+  gap: .5rem 1.5rem;
+}
+
+.navbar-brand {
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-brand img {
+  display: block;
+  width: clamp(160px, 17vw, 200px);
+  height: auto;
+}
+
+.navbar-nav {
+  gap: .3rem;
+}
+
+.sitio-cabecera .navbar-nav .nav-link {
+  color: var(--color-light);
+  font-size: .95rem;
+  font-weight: 500;
+  padding: .45rem .85rem;
+  border-radius: var(--radio);
+  white-space: nowrap;
+  transition: none;
+}
+
+.sitio-cabecera .navbar-nav .nav-link:hover {
+  color: var(--color-blue);
+}
+
+.sitio-cabecera .navbar-nav .nav-link.active {
+  color: var(--color-primary);
+  background: var(--color-blue);
+  font-weight: 600;
+}
+
+.sitio-cabecera a:focus-visible, .sitio-pie a:focus-visible {
+  outline-color: var(--color-blue);
+}
+
+.sitio-pie {
+  padding-block: 1.65rem;
+}
+
+.footer-logo {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
+.footer-social a {
+  color: var(--color-light);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+/* Inicio y retratos
+   -------------------------------------------------------------------------- */
+
+
+
+.info-acerca p {
+  max-width: 65ch;
+}
+
+.info-acerca .designer {
+  color: var(--color-secondary);
+  font-size: clamp(1.15rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.mensaje-acerca {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.marco-retrato img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 5px solid var(--color-light);
+}
+
+/* Servicios: las pestañas sobresalen de cada carpeta.
+   Cada article conserva su columna Bootstrap; el enlace completo lleva
+   directamente a la categoría correspondiente dentro del portafolio. */
+
+#servicios {
+  overflow: hidden;
+}
+
+#servicios > .container {
+  position: relative;
+}
+
+.servicios-lista {
+  --alto-pestana: 2.7rem;
+  padding-top: 8%
+}
+
+.servicio {
+  --fondo-carpeta: var(--color-primary);
+  --texto-carpeta: var(--color-light);
+  --posicion-pestana: 17%;
+}
+
+.servicio--packaging {
+  --fondo-carpeta: var(--color-secondary);
+  --posicion-pestana: 45%;
+}
+
+.servicio--editorial {
+  --fondo-carpeta: var(--color-dark);
+  --posicion-pestana: 35%;
+}
+
+.servicio--senaletica {
+  --fondo-carpeta: var(--color-blue);
+  --texto-carpeta: var(--color-primary);
+  --posicion-pestana: 55%;
+}
+
+.servicio--animacion {
+  --fondo-carpeta: var(--color-light);
+  --texto-carpeta: var(--color-primary);
+  --posicion-pestana: 70%;
+}
+
+.servicio-enlace {
+  position: relative;
+  display: block;
+  min-height: clamp(7rem, 11vw, 11rem);
+  background: var(--fondo-carpeta);
+  color: var(--texto-carpeta);
+  text-decoration: none;
+}
+
+
+.titulo-servicio {
+  position: absolute;
+  bottom: 100%;
+  left: var(--posicion-pestana);
+  min-height: var(--alto-pestana);
+  max-width: calc(100% - var(--posicion-pestana) - 1.5rem);
+  margin: 0;
+  padding: .64rem 1.25rem;
+  background: var(--fondo-carpeta);
+  color: var(--texto-carpeta);
+  border-radius: 1.15rem 1.15rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(.9rem, 1.45vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Curvas cóncavas de la unión entre la pestaña y la carpeta. */
+.titulo-servicio::before, .titulo-servicio::after {
+  position: absolute;
+  bottom: 0;
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  pointer-events: none;
+}
+
+.titulo-servicio::before {
+  right: 100%;
+  background: radial-gradient(circle at 0 0, transparent 1rem, var(--fondo-carpeta) 1.03rem);
+}
+
+.titulo-servicio::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 0, transparent 1rem, var(--fondo-carpeta) 1.03rem);
+}
+
+.servicio-flecha {
+  position: absolute;
+  top: .6rem;
+  right: 1.4rem;
+  color: inherit;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.servicio-enlace:hover, .servicio-enlace:focus-visible {
+  color: var(--texto-carpeta);
+}
+
+.servicio-enlace:hover .titulo-servicio, .servicio-enlace:focus-visible .titulo-servicio {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.servicio-enlace:focus-visible {
+  z-index: 2;
+  outline-color: var(--color-dark);
+  outline-offset: 0;
+}
+
+.icono-sobre {
+  width: 200px;
+  margin: 0 0 -1rem -2.5rem;
+}
+
+/* Proyectos destacados y listado: conservar máscara y borde originales.
+   -------------------------------------------------------------------------- */
+
+.proyecto-enlace {
+  display: block;
+  height: 100%;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.marco-portafolio {
+  position: relative;
+  width: 80%;
+  margin-inline: auto;
+  margin-bottom: 0.7rem;
+}
+
+.recorte-portafolio {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  -webkit-mask: url("../img/mascara-forma.svg") center / 123% 165% no-repeat;
+  mask: url("../img/mascara-forma.svg") center / 123% 165% no-repeat;
+}
+
+.marco-portafolio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.8);
+}
+
+.marco-portafolio::after {
+  position: absolute;
+  inset: 0;
+  background: url("../img/borde-folder.svg") center / 123% 165% no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.titulo-item {
+  margin-bottom: .15rem;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.subtitulo-item {
+  margin-bottom: 0;
+  color: var(--color-dark);
+  font-size: .9rem;
+}
+
+.proyecto-enlace:hover .titulo-item {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Índice por categorías: Bootstrap en la retícula y nav-pills.
+   Los hashes permiten navegar, compartir y filtrar por categoría con CSS.
+   En navegadores antiguos sin :has, las anclas siguen navegando normalmente. */
+
+.encabezado {
+  margin-bottom: 2rem;
+}
+
+.encabezado .texto-sub {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.encabezado-proyectos {
+  position: relative;
+  overflow: hidden;
+}
+
+.filtros-proyectos {
+  position: sticky;
+  top: calc(var(--altura-cabecera) - .1rem);
+  z-index: 10;
+  gap: .35rem;
+  margin-bottom: 2rem;
+  padding: .65rem 0;
+  background: var(--color-light);
+  border-bottom: 1px solid var(--color-line);
+  scroll-margin-top: 0;
+}
+
+.filtros-proyectos .nav-link {
+  color: var(--color-primary);
+  border-radius: var(--radio);
+  padding: .45rem .95rem;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: none;
+}
+
+.filtros-proyectos .nav-link:hover {
+  color: var(--color-primary);
+  background: var(--color-blue);
+}
+
+#proyectos:not(:has(.categoria-proyectos:target)) .filtro-todos,
+#proyectos:has(#branding:target) a[href="#branding"],
+#proyectos:has(#packaging:target) a[href="#packaging"],
+#proyectos:has(#animacion:target) a[href="#animacion"],
+#proyectos:has(#senaletica:target) a[href="#senaletica"],
+#proyectos:has(#editorial:target) a[href="#editorial"] {
+  color: var(--color-primary);
+  background: var(--color-blue);
+}
+
+.categoria-proyectos {
+  scroll-margin-top: var(--altura-filtros);
+}
+
+/* La vista sin hash (o #todos) conserva la retícula original completa. */
+#proyectos:has(.categoria-proyectos:target) .categoria-proyectos:not(:target) {
+  display: none;
+}
+
+#proyectos:has(.categoria-proyectos:target) .categoria-proyectos:target {
+  width: 100%;
+  max-width: 780px;
+}
+
+/* Sobre mí y contacto
+   -------------------------------------------------------------------------- */
+
+.encabezado-sobre, .contacto-titulo {
+  position: relative;
+  overflow: hidden;
+}
+
+.etiqueta-sobre {
+  color: var(--color-secondary);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+}
+
+#sobre-mi-info p {
+  margin-bottom: 1.1rem;
+  text-align: start;
+}
+
+.imagen-sobre img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.contacto-texto {
+  padding: 2rem clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.contacto-imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.formulario-contacto {
+  border-top: 1px solid var(--color-line);
+  padding-top: 1.25rem;
+}
+
+.formulario-contacto .form-label {
+  color: var(--color-primary);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.formulario-contacto .form-control {
+  min-height: 2.85rem;
+  padding: .65rem .85rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radio);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  transition: none;
+}
+
+.formulario-contacto .form-control:focus {
+  border-color: var(--color-secondary);
+  box-shadow: none;
+}
+
+/* Recursos gráficos — espacios negativos reservados, nunca detrás del texto. */
+
+@media (min-width: 1200px) {
+  .info-acerca {
+    padding-inline-end: 8.5rem;
+  }
+
+  .info-acerca .titulo {
+    font-size: clamp(2.3rem, 4.6vw, 4rem);
+  }
+
+  .encabezado-proyectos {
+    padding-inline: 9.5rem;
+  }
+
+  .encabezado-sobre {
+    padding-inline: 8.5rem;
+  }
+}
+
+/* El icono de contacto vive en el hueco lateral de la línea del título. */
+@media (min-width: 576px) {
+  .contacto-titulo {
+    padding-inline-end: 5rem;
+  }
+}
+
+/* Proyecto individual: una única plantilla para diez casos.
+   -------------------------------------------------------------------------- */
+
+.proyecto {
+  --fondo-proyecto: var(--color-primary);
+  --texto-proyecto: var(--color-light);
+  --acento-proyecto: var(--color-blue);
+}
+
+.info-proyecto {
+  padding-block: clamp(2.6rem, 5vw, 4.5rem);
+  background: var(--fondo-proyecto);
+  color: var(--texto-proyecto);
+}
+
+.titulo-proyecto {
+  color: inherit;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+}
+
+.disciplina-proyecto {
+  color: var(--acento-proyecto);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.ficha-proyecto > div {
+  margin-bottom: .35rem;
+}
+
+.ficha-proyecto dt, .ficha-proyecto dd {
+  display: inline;
+  margin: 0;
+}
+
+.ficha-proyecto dt {
+  font-weight: 700;
+}
+
+.descripcion-proyecto {
+  text-align: left;
+}
+
+.descripcion-proyecto p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.descripcion-proyecto .resultado-texto {
+  margin-top: 1rem;
+}
+
+.navegacion-proyecto {
+  padding-block: .85rem;
+  background: var(--color-light);
+}
+
+.navegacion-proyecto-final {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+/* El icono de carpeta ocupa su propio espacio libre entre los enlaces. */
+@media (min-width: 1200px) {
+
+  .navegacion-proyecto-final .enlace-texto {
+    order: 2;
+  }
+}
+
+.proyecto figure, .video-proyecto {
+  margin-bottom: 0;
+}
+
+.video-proyecto iframe {
+  border: 0;
+}
+
+/* Variaciones de color del bloque informativo: derivadas de las piezas
+   de cada proyecto, con contraste alto entre fondo, texto y acento. */
+.proyecto-mongo-wings, .proyecto-mongo-empaque {
+  --fondo-proyecto: var(--mongo-nero);
+  --texto-proyecto: var(--mongo-linen);
+  --acento-proyecto: var(--mongo-gold);
+  --fondo-nav: #140a00;
+  --texto-nav: #fcf5e3;
+}
+
+.proyecto-valerys-salon {
+  --fondo-proyecto: var(--valery-maroon);
+  --texto-proyecto: var(--valery-shortbread);
+  --acento-proyecto: #fff0df;
+}
+
+.proyecto-respira {
+  --fondo-proyecto: #e7f6f4;
+  --texto-proyecto: #163c42;
+  --acento-proyecto: #543785;
+}
+
+.proyecto-coca-cola {
+  --fondo-proyecto: #a50013;
+  --texto-proyecto: #ffffff;
+  --acento-proyecto: #ffffff;
+}
+
+.proyecto-entre-canibales {
+  --fondo-proyecto: #760707;
+  --texto-proyecto: #fff7f2;
+  --acento-proyecto: #ffddd2;
+}
+
+.proyecto-sao-paulo {
+  --fondo-proyecto: #003b65;
+  --texto-proyecto: #ffffff;
+  --acento-proyecto: #ffde4e;
+}
+
+.proyecto-delcampo {
+  --fondo-proyecto: #244c35;
+  --texto-proyecto: #ffffff;
+  --acento-proyecto: #dcefcf;
+}
+
+.proyecto-lydian {
+  --fondo-proyecto: #10151f;
+  --texto-proyecto: #f5f5f2;
+  --acento-proyecto: #f5e950;
+}
+
+.proyecto-little-wonders {
+  --fondo-proyecto: #d7effc;
+  --texto-proyecto: #153b59;
+  --acento-proyecto: #204e72;
+}
+
+/* Muestras de paleta: un componente común para Mongo Wings y Valery's. */
+.muestra-color {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 230px;
+  padding-block: clamp(2.1rem, 4.5vw, 4rem);
+  background: var(--muestra-fondo);
+  color: var(--muestra-texto);
+  font-family: var(--font-body);
+}
+
+.proyecto-mongo-wings .muestra-color {
+  font-family: ruddy, var(--font-body);
+}
+
+.muestra-color h3 {
+  color: inherit;
+  font-family: inherit;
+  font-size: clamp(1.55rem, 2.3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.4rem;
+}
+
+.muestra-color p {
+  font-size: .9rem;
+  margin-bottom: .6rem;
+  line-height: 1.45;
+}
+
+.muestra-color p:last-child {
+  margin-bottom: 0;
+}
+
+.muestra-nero { --muestra-fondo: var(--mongo-nero); --muestra-texto: var(--mongo-linen); }
+.muestra-linen { --muestra-fondo: var(--mongo-linen); --muestra-texto: var(--mongo-nero); }
+.muestra-gold { --muestra-fondo: var(--mongo-gold); --muestra-texto: var(--mongo-nero); }
+.muestra-orange { --muestra-fondo: var(--mongo-orange); --muestra-texto: var(--mongo-nero); }
+.muestra-beijing { --muestra-fondo: var(--mongo-beijing); --muestra-texto: var(--mongo-linen); }
+.muestra-maroon { --muestra-fondo: var(--valery-maroon); --muestra-texto: var(--valery-shortbread); }
+.muestra-fruit { --muestra-fondo: var(--valery-fruit); --muestra-texto: var(--mongo-nero); }
+.muestra-shortbread { --muestra-fondo: var(--valery-shortbread); --muestra-texto: var(--valery-maroon); }
+
+/* Adaptación responsive, conservando Bootstrap como sistema de columnas.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+  :root {
+    --altura-cabecera: 7rem;
+    --altura-filtros: 6.5rem;
+  }
+
+  .sitio-cabecera .navbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    padding-block: .35rem .55rem;
+    gap: .2rem;
+  }
+
+  .navbar-brand img {
+    width: 160px;
+  }
+
+  .sitio-cabecera .navbar-nav .nav-link {
+    padding: .35rem .65rem;
+  }
+
+  .servicio {
+    --posicion-pestana: 10%;
+  }
+
+  .servicio--packaging, .servicio--senaletica {
+    --posicion-pestana: 35%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --altura-cabecera: 6.85rem;
+    --altura-filtros: 7rem;
+  }
+
+  .navbar-nav {
+    gap: .15rem;
+  }
+
+  .sitio-cabecera .navbar-nav .nav-link {
+    font-size: .8rem;
+    padding-inline: .4rem;
+  }
+
+  .servicios-lista {
+    --alto-pestana: 2.55rem;
+  }
+
+  .servicio {
+    --posicion-pestana: 7%;
+  }
+
+  .servicio--packaging, .servicio--senaletica {
+    --posicion-pestana: 13%;
+  }
+
+  .titulo-servicio {
+    padding-inline: .75rem;
+    white-space: normal;
+  }
+
+  .servicio-flecha {
+    right: .9rem;
+  }
+
+  .filtros-proyectos .nav-link {
+    font-size: .83rem;
+    padding-inline: .65rem;
+  }
+
+  .contacto-texto {
+    padding-block: 2.25rem;
+  }
+}
+
+/* Ninguna animación decorativa ni desplazamiento forzado. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (min-width: 992px) {
+  #acerca,
+  #sobre-mi-info {
+    position: relative;
+    isolation: isolate;
+  }
+
+  #acerca::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 60%;
+    background: url("../img/marca/patron-claro.svg") no-repeat;
+    background-size: 200% auto;
+    z-index: -1;
+  }
+
+  #sobre-mi-info::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 57%;
+    background: url("../img/marca/patron-claro.svg") no-repeat;
+    background-size: 200% auto;
+    z-index: -1;
+  }
+
+  .imagen-sobre {
+    width: 75%;
+    margin-left: auto;
+    margin-right: 0;
+    margin-top: -17px;
+  }
+
+  #acerca .marco-retrato {
+    background: none;
+  }
+
+  #sobre-mi-info article:first-child {
+        position: relative;
+        top: -7rem;
+    }
+}
+
+.navegacion-proyecto:not(.navegacion-proyecto-final) {
+    background-color: var(--fondo-nav, var(--fondo-proyecto));
+}
+
+.navegacion-proyecto .container {
+    justify-content: center !important;
+    gap: 3rem !important;
+}
+
+.navegacion-proyecto:not(.navegacion-proyecto-final) .enlace-texto {
+    color: var(--texto-nav, var(--texto-proyecto));
+}
